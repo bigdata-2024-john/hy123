@@ -2,11 +2,12 @@
 import type { NotificationItem } from '@vben/layouts';
 
 import { computed, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 import { AuthenticationLoginExpiredModal } from '@vben/common-ui';
 import { VBEN_DOC_URL, VBEN_GITHUB_URL } from '@vben/constants';
 import { useWatermark } from '@vben/hooks';
-import { BookOpenText, CircleHelp, MdiGithub } from '@vben/icons';
+import { BookOpenText, CircleHelp, MdiGithub, UserRoundPen } from '@vben/icons';
 import {
   BasicLayout,
   LockScreen,
@@ -52,6 +53,7 @@ const notifications = ref<NotificationItem[]>([
   },
 ]);
 
+const router = useRouter();
 const userStore = useUserStore();
 const authStore = useAuthStore();
 const accessStore = useAccessStore();
@@ -61,6 +63,13 @@ const showDot = computed(() =>
 );
 
 const menus = computed(() => [
+  {
+    handler: () => {
+      router.push('/account/profile');
+    },
+    icon: UserRoundPen,
+    text: '账号信息',
+  },
   {
     handler: () => {
       openWindow(VBEN_DOC_URL, {
@@ -127,9 +136,9 @@ watch(
     <template #user-dropdown>
       <UserDropdown
         :avatar
+        :description="userStore.userInfo?.desc || ''"
         :menus
         :text="userStore.userInfo?.realName"
-        description="ann.vben@gmail.com"
         tag-text="Pro"
         @logout="handleLogout"
       />

@@ -106,6 +106,7 @@ function handleBeforeUpload(file: File) {
     <h3 class="mb-6 text-base font-medium text-gray-800">个人资料</h3>
 
     <div class="flex gap-8">
+      <!-- 左侧表单 -->
       <div class="flex-1">
         <Form
           :label-col="{ style: { width: '80px' } }"
@@ -162,13 +163,16 @@ function handleBeforeUpload(file: File) {
         </Form>
       </div>
 
+      <!-- 右侧头像 -->
       <div class="w-40 shrink-0">
         <div class="flex flex-col items-center">
-          <Avatar :size="100" :src="avatarUrl" class="mb-4">
-            <template #icon>
-              <span class="i-lucide-user h-12 w-12"></span>
-            </template>
-          </Avatar>
+          <div class="mb-4 rounded-lg bg-pink-50 p-2">
+            <Avatar :size="100" :src="avatarUrl">
+              <template #icon>
+                <span class="i-lucide-user h-12 w-12"></span>
+              </template>
+            </Avatar>
+          </div>
 
           <Upload
             :before-upload="handleBeforeUpload"

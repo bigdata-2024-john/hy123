@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 
 import {
+  Avatar,
   Button,
   Form,
   FormItem,
@@ -221,9 +222,15 @@ function handleWechatUnbind() {
 
       <!-- 微信号 -->
       <div class="flex items-center justify-between border-b py-5">
-        <div>
-          <div class="font-medium text-gray-800">微信号</div>
-          <div class="mt-1 text-sm text-gray-500">未绑定</div>
+        <div class="flex items-center gap-3">
+          <Avatar
+            size="small"
+            src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4QuGT3tLl3lOqicvicicGibibx3icDkicJc5tDf1icL5icibicFiaicxibj2icibw/132"
+          />
+          <div>
+            <div class="font-medium text-gray-800">微信号</div>
+            <div class="mt-1 text-sm text-gray-500">未绑定</div>
+          </div>
         </div>
         <Button danger type="link" @click="handleWechatUnbind">解绑</Button>
       </div>

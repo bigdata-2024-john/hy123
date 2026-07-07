@@ -51,6 +51,7 @@ export {
   Search,
   SearchX,
   Settings,
+  ShieldCheck,
   Shrink,
   Sun,
   SunMoon,

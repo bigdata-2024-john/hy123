@@ -1,7 +1,15 @@
 <script lang="ts" setup>
 import { computed, onMounted, reactive, ref } from 'vue';
 
-import { message, Modal } from 'ant-design-vue';
+import {
+  Button,
+  Form,
+  FormItem,
+  Input,
+  InputPassword,
+  message,
+  Modal,
+} from 'ant-design-vue';
 
 import {
   bindEmailApi,
@@ -194,7 +202,7 @@ function handleWechatUnbind() {
             {{ profile.phoneNum || '未绑定' }}
           </div>
         </div>
-        <a-button type="link" @click="handlePhoneBind">绑定</a-button>
+        <Button type="link" @click="handlePhoneBind">绑定</Button>
       </div>
 
       <!-- 邮箱 -->
@@ -206,10 +214,8 @@ function handleWechatUnbind() {
           </div>
         </div>
         <div class="flex gap-2">
-          <a-button type="link" @click="handleEmailBind">换绑</a-button>
-          <a-button danger type="link" @click="handleEmailUnbind">
-            解绑
-          </a-button>
+          <Button type="link" @click="handleEmailBind">换绑</Button>
+          <Button danger type="link" @click="handleEmailUnbind">解绑</Button>
         </div>
       </div>
 
@@ -219,9 +225,7 @@ function handleWechatUnbind() {
           <div class="font-medium text-gray-800">微信号</div>
           <div class="mt-1 text-sm text-gray-500">未绑定</div>
         </div>
-        <a-button danger type="link" @click="handleWechatUnbind">
-          解绑
-        </a-button>
+        <Button danger type="link" @click="handleWechatUnbind">解绑</Button>
       </div>
 
       <!-- 密码 -->
@@ -229,55 +233,40 @@ function handleWechatUnbind() {
         <div>
           <div class="font-medium text-gray-800">密码</div>
         </div>
-        <a-button type="link" @click="handlePasswordChange">
-          修改密码
-        </a-button>
+        <Button type="link" @click="handlePasswordChange">修改密码</Button>
       </div>
     </div>
 
     <!-- 手机号绑定弹窗 -->
-    <a-modal
-      v-model:open="phoneVisible"
-      title="绑定手机号"
-      @ok="handlePhoneBind"
-    >
-      <a-form layout="vertical">
-        <a-form-item label="手机号">
-          <a-input v-model:value="phoneForm.phone" placeholder="请输入手机号" />
-        </a-form-item>
-        <a-form-item label="验证码">
+    <Modal v-model:open="phoneVisible" title="绑定手机号" @ok="handlePhoneBind">
+      <Form layout="vertical">
+        <FormItem label="手机号">
+          <Input v-model:value="phoneForm.phone" placeholder="请输入手机号" />
+        </FormItem>
+        <FormItem label="验证码">
           <div class="flex gap-2">
-            <a-input
-              v-model:value="phoneForm.code"
-              placeholder="请输入验证码"
-            />
-            <a-button>发送验证码</a-button>
+            <Input v-model:value="phoneForm.code" placeholder="请输入验证码" />
+            <Button>发送验证码</Button>
           </div>
-        </a-form-item>
-      </a-form>
-    </a-modal>
+        </FormItem>
+      </Form>
+    </Modal>
 
     <!-- 邮箱绑定弹窗 -->
-    <a-modal
+    <Modal
       v-model:open="emailVisible"
       :confirm-loading="loading"
       title="绑定邮箱"
       @ok="handleEmailSubmit"
     >
-      <a-form layout="vertical">
-        <a-form-item label="邮箱">
-          <a-input
-            v-model:value="emailForm.email"
-            placeholder="请输入邮箱地址"
-          />
-        </a-form-item>
-        <a-form-item label="验证码">
+      <Form layout="vertical">
+        <FormItem label="邮箱">
+          <Input v-model:value="emailForm.email" placeholder="请输入邮箱地址" />
+        </FormItem>
+        <FormItem label="验证码">
           <div class="flex gap-2">
-            <a-input
-              v-model:value="emailForm.code"
-              placeholder="请输入验证码"
-            />
-            <a-button
+            <Input v-model:value="emailForm.code" placeholder="请输入验证码" />
+            <Button
               :disabled="emailCountdown > 0"
               :loading="emailSending"
               @click="handleSendEmailCode"
@@ -285,39 +274,39 @@ function handleWechatUnbind() {
               {{
                 emailCountdown > 0 ? `${emailCountdown}s后重试` : '发送验证码'
               }}
-            </a-button>
+            </Button>
           </div>
-        </a-form-item>
-      </a-form>
-    </a-modal>
+        </FormItem>
+      </Form>
+    </Modal>
 
     <!-- 修改密码弹窗 -->
-    <a-modal
+    <Modal
       v-model:open="passwordVisible"
       :confirm-loading="loading"
       title="修改密码"
       @ok="handlePasswordSubmit"
     >
-      <a-form layout="vertical">
-        <a-form-item label="当前密码">
-          <a-input-password
+      <Form layout="vertical">
+        <FormItem label="当前密码">
+          <InputPassword
             v-model:value="passwordForm.oldPassword"
             placeholder="请输入当前密码"
           />
-        </a-form-item>
-        <a-form-item label="新密码">
-          <a-input-password
+        </FormItem>
+        <FormItem label="新密码">
+          <InputPassword
             v-model:value="passwordForm.newPassword"
             placeholder="请输入新密码（至少6位）"
           />
-        </a-form-item>
-        <a-form-item label="确认新密码">
-          <a-input-password
+        </FormItem>
+        <FormItem label="确认新密码">
+          <InputPassword
             v-model:value="passwordForm.confirmPassword"
             placeholder="请再次输入新密码"
           />
-        </a-form-item>
-      </a-form>
-    </a-modal>
+        </FormItem>
+      </Form>
+    </Modal>
   </div>
 </template>

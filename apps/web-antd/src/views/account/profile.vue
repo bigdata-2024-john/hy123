@@ -1,7 +1,17 @@
 <script lang="ts" setup>
 import { onMounted, reactive, ref } from 'vue';
 
-import { message } from 'ant-design-vue';
+import {
+  Avatar,
+  Button,
+  Form,
+  FormItem,
+  Input,
+  message,
+  Select,
+  SelectOption,
+  Upload,
+} from 'ant-design-vue';
 
 import {
   getProfileApi,
@@ -51,7 +61,6 @@ async function handleSave() {
       email: formState.email,
     });
     message.success('保存成功');
-    // 刷新用户信息
     await authStore.fetchUserInfo();
   } catch {
     message.error('保存失败');
@@ -97,83 +106,79 @@ function handleBeforeUpload(file: File) {
     <h3 class="mb-6 text-base font-medium text-gray-800">个人资料</h3>
 
     <div class="flex gap-8">
-      <!-- 左侧表单 -->
       <div class="flex-1">
-        <a-form
+        <Form
           :label-col="{ style: { width: '80px' } }"
-          :wrapper-col="{ flex: 1 }"
+          :wrapper-col="{ flex: '1' }"
           layout="horizontal"
         >
-          <a-form-item label="用户名">
-            <a-input
+          <FormItem label="用户名">
+            <Input
               v-model:value="formState.realName"
               placeholder="请输入用户名"
             />
-          </a-form-item>
+          </FormItem>
 
-          <a-form-item label="手机号">
-            <a-input
+          <FormItem label="手机号">
+            <Input
               v-model:value="formState.phoneNum"
               placeholder="请输入手机号"
             />
-          </a-form-item>
+          </FormItem>
 
-          <a-form-item label="邮箱">
-            <a-input v-model:value="formState.email" placeholder="请输入邮箱" />
-          </a-form-item>
+          <FormItem label="邮箱">
+            <Input v-model:value="formState.email" placeholder="请输入邮箱" />
+          </FormItem>
 
-          <a-form-item label="所属组织">
-            <a-input
+          <FormItem label="所属组织">
+            <Input
               v-model:value="formState.orgName"
               disabled
               placeholder="请选择上级组织"
             />
-          </a-form-item>
+          </FormItem>
 
-          <a-form-item label="公司名称">
-            <a-input
+          <FormItem label="公司名称">
+            <Input
               v-model:value="formState.companyName"
               placeholder="请输入公司名称"
             />
-          </a-form-item>
+          </FormItem>
 
-          <a-form-item label="公司地区">
-            <a-select
+          <FormItem label="公司地区">
+            <Select
               v-model:value="formState.region"
               placeholder="请选择公司地区"
             >
-              <a-select-option value="">请选择公司地区</a-select-option>
-            </a-select>
-          </a-form-item>
+              <SelectOption value="">请选择公司地区</SelectOption>
+            </Select>
+          </FormItem>
 
-          <a-form-item>
-            <a-button :loading="loading" type="primary" @click="handleSave">
+          <FormItem>
+            <Button :loading="loading" type="primary" @click="handleSave">
               保存
-            </a-button>
-          </a-form-item>
-        </a-form>
+            </Button>
+          </FormItem>
+        </Form>
       </div>
 
-      <!-- 右侧头像 -->
       <div class="w-40 shrink-0">
         <div class="flex flex-col items-center">
-          <a-avatar :size="100" :src="avatarUrl" class="mb-4">
+          <Avatar :size="100" :src="avatarUrl" class="mb-4">
             <template #icon>
               <span class="i-lucide-user h-12 w-12"></span>
             </template>
-          </a-avatar>
+          </Avatar>
 
-          <a-upload
+          <Upload
             :before-upload="handleBeforeUpload"
             :file-list="fileList"
             :show-upload-list="false"
             accept="image/*"
             @change="handleAvatarChange"
           >
-            <a-button :loading="avatarUploading" size="small">
-              上传头像
-            </a-button>
-          </a-upload>
+            <Button :loading="avatarUploading" size="small"> 上传头像 </Button>
+          </Upload>
 
           <p class="mt-2 text-center text-xs text-gray-400">
             格式：JPG、PNG<br />
